@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Insurance Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #2D5BFF;
+            --color-primary-dark: #1E3FCC;
+            --color-primary-light: #E8EEFF;
+            --color-gray-50: #FAFBFC;
+            --color-gray-100: #F2F4F7;
+            --color-gray-200: #E4E7EB;
+            --color-gray-300: #CBD2D9;
+            --color-gray-400: #9AA5B1;
+            --color-text-primary: #1F2933;
+            --color-text-secondary: #616E7C;
+            --color-text-tertiary: #9AA5B1;
+            --shadow-lg: 0 8px 24px 0 rgba(31, 41, 51, 0.12);
+            --shadow-xl: 0 16px 48px 0 rgba(31, 41, 51, 0.16);
+            --radius-md: 10px;
+            --radius-lg: 14px;
+            --radius-xl: 20px;
+            --font-display: 'Instrument Serif', serif;
+            --font-body: 'Work Sans', sans-serif;
+            --transition-base: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            top: -300px;
+            right: -300px;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+            bottom: -200px;
+            left: -200px;
+            animation: float 15s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(50px, 50px); }
+        }
+
+        .login-container {
+            background: white;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-xl);
+            width: 100%;
+            max-width: 440px;
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-header {
+            text-align: center;
+            padding: 3rem 2.5rem 2rem;
+            background: linear-gradient(to bottom, var(--color-gray-50), white);
+        }
+
+        .logo-container {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 64px;
+            height: 64px;
+            background: var(--color-primary);
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 12px rgba(45, 91, 255, 0.3);
+        }
+
+        .logo-container svg {
+            color: white;
+        }
+
+        .login-title {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            color: var(--color-text-primary);
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .login-subtitle {
+            color: var(--color-text-secondary);
+            font-size: 0.9375rem;
+        }
+
+        .login-body {
+            padding: 0 2.5rem 2.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: var(--color-text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 1px solid var(--color-gray-300);
+            border-radius: var(--radius-md);
+            font-size: 0.9375rem;
+            font-family: var(--font-body);
+            transition: all var(--transition-base);
+            background: white;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px var(--color-primary-light);
+        }
+
+        .form-input::placeholder {
+            color: var(--color-text-tertiary);
+        }
+
+        .password-input-container {
+            position: relative;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--color-text-tertiary);
+            cursor: pointer;
+            padding: 0.5rem;
+            display: flex;
+            align-items: center;
+            transition: color var(--transition-base);
+        }
+
+        .toggle-password:hover {
+            color: var(--color-text-primary);
+        }
+
+        .form-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+        }
+
+        .remember-me input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .forgot-password {
+            font-size: 0.875rem;
+            color: var(--color-primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color var(--transition-base);
+        }
+
+        .forgot-password:hover {
+            color: var(--color-primary-dark);
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 1rem;
+            background: var(--color-primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            font-family: var(--font-body);
+            box-shadow: 0 4px 12px rgba(45, 91, 255, 0.3);
+        }
+
+        .login-button:hover {
+            background: var(--color-primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(45, 91, 255, 0.4);
+        }
+
+        .login-button:active {
+            transform: translateY(0);
+        }
+
+        .divider {
+            text-align: center;
+            margin: 2rem 0;
+            position: relative;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 100%;
+            height: 1px;
+            background: var(--color-gray-200);
+        }
+
+        .divider span {
+            background: white;
+            padding: 0 1rem;
+            color: var(--color-text-tertiary);
+            font-size: 0.875rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .role-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .role-option {
+            padding: 1rem;
+            border: 2px solid var(--color-gray-200);
+            border-radius: var(--radius-md);
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            position: relative;
+        }
+
+        .role-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .role-option:hover {
+            border-color: var(--color-primary);
+            background: var(--color-primary-light);
+        }
+
+        .role-option input[type="radio"]:checked + .role-content {
+            color: var(--color-primary);
+        }
+
+        .role-option input[type="radio"]:checked ~ .role-check {
+            opacity: 1;
+        }
+
+        .role-content {
+            font-weight: 600;
+            color: var(--color-text-secondary);
+            transition: color var(--transition-base);
+        }
+
+        .role-check {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            width: 20px;
+            height: 20px;
+            background: var(--color-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity var(--transition-base);
+        }
+
+        .role-check svg {
+            color: white;
+        }
+
+        .demo-credentials {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            margin-top: 2rem;
+        }
+
+        .demo-credentials h4 {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--color-text-primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .demo-credentials ul {
+            list-style: none;
+            font-size: 0.8125rem;
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+        }
+
+        .demo-credentials code {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 0.75rem;
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                border-radius: 0;
+                box-shadow: none;
+            }
+
+            .login-header {
+                padding: 2rem 1.5rem 1.5rem;
+            }
+
+            .login-body {
+                padding: 0 1.5rem 1.5rem;
+            }
+
+            .role-selector {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <div class="logo-container">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <path d="M12 10L20 16L12 22V10Z" fill="currentColor"/>
+                </svg>
+            </div>
+            <h1 class="login-title">SecureFlow</h1>
+            <p class="login-subtitle">Insurance Management Portal</p>
+        </div>
+
+        <div class="login-body">
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input 
+                        type="email" 
+                        class="form-input" 
+                        placeholder="you@example.com"
+                        value="admin@secureflow.com"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <div class="password-input-container">
+                        <input 
+                            type="password" 
+                            class="form-input" 
+                            id="passwordInput"
+                            placeholder="Enter your password"
+                            value="admin123"
+                            required
+                        >
+                        <button type="button" class="toggle-password" onclick="togglePassword()">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M10 5C5.5 5 2 10 2 10s3.5 5 8 5 8-5 8-5-3.5-5-8-5z" stroke="currentColor" stroke-width="1.5"/>
+                                <circle cx="10" cy="10" r="2" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-footer">
+                    <label class="remember-me">
+                        <input type="checkbox" checked>
+                        <span>Remember me</span>
+                    </label>
+                    <a href="#" class="forgot-password">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="login-button">Sign In</button>
+
+                <div class="divider">
+                    <span>or select role</span>
+                </div>
+
+                <div class="role-selector">
+                    <label class="role-option">
+                        <input type="radio" name="role" value="admin" checked>
+                        <div class="role-content">
+                            <div>👨‍💼</div>
+                            <div>Admin</div>
+                        </div>
+                        <div class="role-check">
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                                <path d="M2 6L5 9L10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                    </label>
+
+                    <label class="role-option">
+                        <input type="radio" name="role" value="manager">
+                        <div class="role-content">
+                            <div>📊</div>
+                            <div>Accounts Manager</div>
+                        </div>
+                        <div class="role-check">
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                                <path d="M2 6L5 9L10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                    </label>
+                </div>
+
+                <div class="demo-credentials">
+                    <h4>Demo Credentials</h4>
+                    <ul>
+                        <li>Admin: <code>admin@secureflow.com</code> / <code>admin123</code></li>
+                        <li>Manager: <code>manager@secureflow.com</code> / <code>manager123</code></li>
+                    </ul>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function togglePassword() {
+            const input = document.getElementById('passwordInput');
+            input.type = input.type === 'password' ? 'text' : 'password';
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Simulate login
+            const button = e.target.querySelector('.login-button');
+            button.textContent = 'Signing in...';
+            button.style.background = '#9AA5B1';
+            
+            setTimeout(() => {
+                window.location.href = 'dashboard.html';
+            }, 1000);
+        });
+
+        // Add role selection visual feedback
+        document.querySelectorAll('.role-option').forEach(option => {
+            option.addEventListener('click', () => {
+                option.querySelector('input[type="radio"]').checked = true;
+                
+                // Update border for all options
+                document.querySelectorAll('.role-option').forEach(opt => {
+                    if (opt === option) {
+                        opt.style.borderColor = 'var(--color-primary)';
+                        opt.style.background = 'var(--color-primary-light)';
+                    } else {
+                        opt.style.borderColor = 'var(--color-gray-200)';
+                        opt.style.background = 'transparent';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
