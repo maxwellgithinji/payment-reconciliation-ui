@@ -50,7 +50,7 @@ class ComponentLibrary {
                     ${navHTML}
                 </nav>
                 <div class="sidebar-footer">
-                    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode">
+                    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
                         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" class="theme-icon-sun">
                             <circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="1.5"/>
                             <path d="M10 2V3M10 17V18M18 10H17M3 10H2M15.5 4.5L14.8 5.2M5.2 14.8L4.5 15.5M15.5 15.5L14.8 14.8M5.2 5.2L4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
@@ -58,7 +58,7 @@ class ComponentLibrary {
                         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" class="theme-icon-moon" style="display: none;">
                             <path d="M17 11.5C15.5 13 13 13.5 10.5 13C8 12.5 6 10.5 5.5 8C5 5.5 5.5 3 7 1.5C4.5 2 2.5 4 2 6.5C1.5 9 2 11.5 3.5 13.5C5 15.5 7.5 16.5 10 16.5C12.5 16.5 15 15.5 16.5 13.5C17 12.8 17.3 12.2 17 11.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
-                        <span class="theme-toggle-text">Dark Mode</span>
+                        <span class="theme-toggle-text">Light Mode</span>
                     </button>
                     <div class="user-profile">
                         <div class="user-avatar">${userInfo.initials}</div>
@@ -360,13 +360,15 @@ function updateThemeIcon(theme) {
     const themeText = document.querySelector('.theme-toggle-text');
     
     if (theme === 'dark') {
+        // In dark mode, show moon icon (current mode)
         if (sunIcon) sunIcon.style.display = 'none';
         if (moonIcon) moonIcon.style.display = 'block';
-        if (themeText) themeText.textContent = 'Light Mode';
+        if (themeText) themeText.textContent = 'Dark Mode';
     } else {
+        // In light mode, show sun icon (current mode)
         if (sunIcon) sunIcon.style.display = 'block';
         if (moonIcon) moonIcon.style.display = 'none';
-        if (themeText) themeText.textContent = 'Dark Mode';
+        if (themeText) themeText.textContent = 'Light Mode';
     }
 }
 
